@@ -1,0 +1,38 @@
+{
+  "dataRoles": [],
+  "objects": {
+    "modelSettings": {
+      "displayName": "Model",
+      "properties": {
+        "modelUrl": {
+          "displayName": "Model URL (.xkt)",
+          "type": {
+            "text": true
+          }
+        },
+        "metadataUrl": {
+          "displayName": "Metadata URL (.json)",
+          "type": {
+            "text": true
+          }
+        },
+        "background": {
+          "displayName": "Background",
+          "type": {
+            "enumeration": [
+              {
+                "solid": {
+                  "color": true
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "dataViewMappings": [
+    {}
+  ],
+  "supportsHighlight": false
+}

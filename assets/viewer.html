@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xeokit Viewer</title>
+  <style>
+    html, body { margin:0; height:100%; }
+    #viewerCanvas { width:100%; height:100%; display:block; }
+    #msg { position:absolute; top:8px; left:8px; padding:6px 8px; background:#0008; color:#fff; font:12px Arial; border-radius:4px;}
+  </style>
+</head>
+<body>
+  <div id="msg">Loading xeokit…</div>
+  <canvas id="viewerCanvas"></canvas>
+  <script>
+    // Parse query string
+    function qp(name){ const u=new URL(window.location.href); return u.searchParams.get(name)||""; }
+    const modelURL = qp("model");
+    const metadataURL = qp("meta");
+
+    // Dynamically load xeokit (no bundler)
+    function loadScript(src){
+      return new Promise(function(res, rej){
+        var s = document.createElement('script');
+        s.src = src; s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+
+    (async function init(){
+      try {
+        // xeokit viewer & XKT loader from CDN
+        await loadScript("https://unpkg.com/@xeokit/xeokit-sdk/dist/xeokit-sdk.min.js");
+        const canvas = document.getElementById("viewerCanvas");
+        const msg = document.getElementById("msg");
+        const viewer = new xeokit.Viewer({canvasId: "viewerCanvas"});
+        viewer.scene.camera.eye = [15, 15, 15];
+        viewer.scene.camera.look = [0, 0, 0];
+        viewer.scene.camera.up = [0, 1, 0];
+
+        if(!modelURL || !metadataURL){
+          msg.textContent = "Missing model or metadata URL";
+          return;
+        }
+
+        // Load metadata (properties + tree)
+        const metaResp = await fetch(metadataURL, { credentials: "include" });
+        if(!metaResp.ok){ throw new Error("Metadata HTTP " + metaResp.status); }
+        const metadata = await metaResp.json();
+        const metaModel = new xeokit.MetaModel(viewer.scene, metadata);
+
+        // Load XKT geometry
+        const xktLoader = new xeokit.XKTLoaderPlugin(viewer);
+        await xktLoader.load({ id: "model1", src: modelURL });
+        viewer.cameraControl.fit();
+
+        msg.textContent = "";
+      } catch (e){
+        const msg = document.getElementById("msg");
+        msg.textContent = "Error: " + e.message;
+        console.error(e);
+      }
+    })();
+  </script>
+</body>
+</html>

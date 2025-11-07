@@ -1,0 +1,23 @@
+{
+  "visual": {
+    "name": "xeokitViewer",
+    "displayName": "Xeokit Viewer (No Autodesk Cloud)",
+    "guid": "xeokitViewer123456",
+    "visualClassName": "Visual",
+    "version": "0.1.0",
+    "description": "Custom visual to view XKT + metadata (no Autodesk cloud).",
+    "supportUrl": "https://example.com",
+    "gitHubUrl": "https://example.com"
+  },
+  "apiVersion": "5.3.0",
+  "author": {
+    "name": "Your Org",
+    "email": "admin@example.com"
+  },
+  "assets": {
+    "icon": "assets/icon.png"
+  },
+  "externalJS": [],
+  "style": "style/visual.less",
+  "stringResources": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "xeokit-powerbi-viewer",
+  "version": "0.1.0",
+  "author": "Your Org",
+  "license": "MIT",
+  "scripts": {
+    "build": "echo Build with pbiviz on your machine",
+    "package": "echo Run `pbiviz package` after installing powerbi-visuals-tools"
+  },
+  "devDependencies": {
+    "powerbi-visuals-tools": "^5.4.0"
+  }
+}
